@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import type { Product } from '../types';
+import { useCart } from '../context/CartContext';
 
 export function ProductCard({ product }: { product: Product }) {
+  const { addToCart } = useCart();
+
   return (
     <article className="product-card">
       <div className="product-card-media">
@@ -13,9 +16,14 @@ export function ProductCard({ product }: { product: Product }) {
         <p>{product.description}</p>
         <div className="product-card-footer">
           <span className="price">${product.price.toFixed(2)}</span>
-          <Link className="button button-slim" to={`/catalog/${product.id}`}>
-            View
-          </Link>
+          <div className="product-card-actions">
+            <Link className="button button-slim" to={`/catalog/${product.id}`}>
+              View
+            </Link>
+            <button type="button" className="button button-secondary button-slim" onClick={() => addToCart(product)}>
+              Add
+            </button>
+          </div>
         </div>
       </div>
     </article>

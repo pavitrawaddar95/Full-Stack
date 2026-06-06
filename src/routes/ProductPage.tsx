@@ -1,8 +1,11 @@
 import { useParams, Link } from 'react-router-dom';
 import { products } from '../data/products';
 import type { Product } from '../types';
+import { useCart } from '../context/CartContext';
 
 function ProductDetails({ product }: { product: Product }) {
+  const { addToCart } = useCart();
+
   return (
     <article className="product-detail-card">
       <div className="product-detail-media">
@@ -27,7 +30,9 @@ function ProductDetails({ product }: { product: Product }) {
           <Link to="/catalog" className="button button-secondary">
             Back to catalog
           </Link>
-          <button className="button button-primary">Add to cart</button>
+          <button type="button" className="button button-primary" onClick={() => addToCart(product)}>
+            Add to cart
+          </button>
         </div>
       </div>
     </article>

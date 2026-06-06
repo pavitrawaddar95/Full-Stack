@@ -6,7 +6,7 @@ A professional-grade product catalog built with React, Vite, and client-side rou
 
 - Modular React component architecture
 - Client-side routing with `react-router-dom`
-- Responsive catalog, product detail, and about pages
+- Responsive catalog, product detail, cart, checkout, and about pages
 - Lazy-loaded route bundles and optimized assets
 - Production build ready for Vercel, Netlify, or Render
 
@@ -26,8 +26,20 @@ npm run preview
 
 ## Deploy
 
+```bash
+npm run deploy
+```
+
+- Deploy to Netlify with `npm run deploy`
 - Deploy to Vercel: `vercel --prod`
-- Deploy to Netlify: connect repo and use `npm run build`
+
+## Continuous Integration
+
+This project includes GitHub Actions CI at `.github/workflows/ci.yml` for:
+
+- `npm ci`
+- `npm run lint`
+- `npm run build`
 
 ## Architecture
 
